@@ -536,9 +536,7 @@ Create a migration file and update the records.
            (let ((records (clails/model/query:select 'todoapp/models/todo:<todo> :where '(and (= done 1)
                                                                                               (null done-at))
                                                                                  :connection connection)))
-(format t "records: ~S~%" records)
              (loop for r in records
-                   for idx from 0
                    do (let ((updated-at (clails/model/base-model:ref r :updated-at)))
                         (format t "before r:~A~%" r)
                         (setf (clails/model/base-model:ref r :done-at) updated-at)
