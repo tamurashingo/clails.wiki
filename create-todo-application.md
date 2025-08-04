@@ -338,7 +338,7 @@ Rewrite the table tag as follows:
 Add a method to update the done value.
 Don't forget to export it.
 
-```comon-lisp
+```common-lisp
 (defun done-task (task-id)
   (let ((todo (select '<todo> :where `(= id ,task-id))))
     (setf (ref todo :done) t)
@@ -401,7 +401,7 @@ Let's make it possible to display the date and time when done was pressed.
 
 Create a migration file and add a column.
 
-```
+```bash
 clails.ros generate migration add-done-datetime
 ```
 
