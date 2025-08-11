@@ -155,8 +155,6 @@ Here is the completed controller.
                 #:ref)
   (:import-from #:clails/helper/date-helper
                 #:view/datetime)
-  (:import-from #:todoapp/models/todo
-                #:show-all)
   (:export #:<todo-controller>))
 
 (in-package #:todoapp/controllers/todo-controller)
