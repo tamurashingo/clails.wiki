@@ -40,7 +40,7 @@ If not specified, `sqlite3` is used by default.
 Execute `create database` to create the database.
 
 ```bash
-clails.ros db create
+clails.ros db:create
 ```
 
 When using sqlite3, the database file is created under the `tmp` directory.
@@ -51,7 +51,7 @@ When using sqlite3, the database file is created under the `tmp` directory.
 Generate all necessary model, view, controller, and migration files for the application at once.
 
 ```bash
-clails.ros generate scaffold todo
+clails.ros generate:scaffold todo
 ```
 
 Executing this command generates the following files:
@@ -77,7 +77,7 @@ Also, create an index on the subject to make searching for `todo` items easier.
 ; -*- mode: lisp -*-
 (in-package #:todoapp/db)
 
-(defmigration "todo"
+(defmigration "yyyymmddhhmmss_todo"
   (:up #'(lambda (connection)
            (create-table connection :table "todo"
                                     :columns '(("title" :type :string
@@ -94,7 +94,7 @@ Also, create an index on the subject to make searching for `todo` items easier.
 Let's apply the created migration file.
 
 ```bash
-clails.ros db migrate up
+clails.ros db:migrate:up
 ```
 
 ### model
@@ -402,7 +402,7 @@ Let's make it possible to display the date and time when done was pressed.
 Create a migration file and add a column.
 
 ```bash
-clails.ros generate migration add-done-datetime
+clails.ros generate:migration add-done-datetime
 ```
 
 A file called `db/migrate/20250803134055_add-done-datetime.lisp` will be generated, so write the DDL for adding the column.
@@ -411,7 +411,7 @@ A file called `db/migrate/20250803134055_add-done-datetime.lisp` will be generat
 ; -*- mode: lisp -*-
 (in-package #:todoapp/db)
 
-(defmigration "add-done-datetime"
+(defmigration "20250803134055_add-done-datetime"
   (:up #'(lambda (connection)
            (add-column connection :table "todo"
                                   :columns '(("done-at" :type :datetime
@@ -424,7 +424,7 @@ A file called `db/migrate/20250803134055_add-done-datetime.lisp` will be generat
 Once the file is created, add the column.
 
 ```bash
-clails.ros db migrate up
+clails.ros db:migrate:up
 ```
 
 ### model
@@ -522,7 +522,7 @@ Press the `done` button to confirm that the date and time are entered in `done_a
 Update records that are already done.
 
 ```bash
-clails.ros generate migration update-done-datetime
+clails.ros generate:migration update-done-datetime
 ```
 
 Create a migration file and update the records.
@@ -531,7 +531,7 @@ Create a migration file and update the records.
 ; -*- mode: lisp -*-
 (in-package #:todoapp/db)
 
-(defmigration "update-done-datetime"
+(defmigration "yyyymmddhhmmss_update-done-datetime"
   (:up #'(lambda (connection)
            (let ((records (clails/model/query:select 'todoapp/models/todo:<todo> :where '(and (= done 1)
                                                                                               (null done-at))
@@ -552,7 +552,7 @@ For clarity, we format before and after the update.
 Apply this migration.
 
 ```bash
-clails.ros db migrate up
+clails.ros db:migrate:up
 ```
 
 Open `http://localhost:5000/todo` and you can confirm that `done_at` has been updated. (`updated_at` is also updated, but this is by design. If you want to update `done_at` without updating `updated_at`, you currently need to update directly with `SQL`.)
