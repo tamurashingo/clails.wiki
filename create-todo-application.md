@@ -338,7 +338,7 @@ Don't forget to export it.
 
 ```common-lisp
 (defun done-task (task-id)
-  (let ((todo (select '<todo> :where `(= id ,task-id))))
+  (let ((todo (car (select '<todo> :where `(= id ,task-id)))))
     (setf (ref todo :done) t)
     (save todo)))
 ```
